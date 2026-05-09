@@ -1,0 +1,62 @@
+﻿@model MVCAlumnos.Models.Profesor
+
+@{
+    ViewData["Title"] = "Registrar Profesor";
+}
+
+<h2 class="text-white mt-3">Registrar Nuevo Profesor</h2>
+<hr class="border-secondary" />
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card bg-dark border-secondary shadow-sm">
+            <div class="card-body p-4">
+                <!-- IMPORTANTE: enctype="multipart/form-data" -->
+                <form asp-action="Create" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3 fw-bold"></div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Nombre" class="control-label text-light fw-bold"></label>
+                        <input asp-for="Nombre" class="form-control bg-dark text-white border-secondary" placeholder="Nombre completo" />
+                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="form-group mb-3">
+                        <label asp-for="Licenciatura" class="control-label text-light fw-bold">Grado / Especialidad</label>
+                        <input asp-for="Licenciatura" class="form-control bg-dark text-white border-secondary" placeholder="Ej. Ing. en Sistemas Computacionales" />
+                        <span asp-validation-for="Licenciatura" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group col-md-6 mb-3">
+                            <label asp-for="Correo" class="control-label text-light fw-bold"></label>
+                            <input asp-for="Correo" class="form-control bg-dark text-white border-secondary" type="email" />
+                            <span asp-validation-for="Correo" class="text-danger"></span>
+                        </div>
+                        <div class="form-group col-md-6 mb-3">
+                            <label asp-for="Telefono" class="control-label text-light fw-bold"></label>
+                            <input asp-for="Telefono" class="form-control bg-dark text-white border-secondary" />
+                            <span asp-validation-for="Telefono" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- CAMPO DE ARCHIVO -->
+                    <div class="form-group mb-4">
+                        <label asp-for="FotoArchivo" class="control-label text-light fw-bold">Fotografía del Docente (Opcional)</label>
+                        <input asp-for="FotoArchivo" type="file" accept="image/*" class="form-control bg-dark text-white border-secondary" />
+                        <span asp-validation-for="FotoArchivo" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-outline-light">Cancelar</a>
+                        <button type="submit" class="btn btn-primary fw-bold px-4">Guardar Profesor</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

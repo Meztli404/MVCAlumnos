@@ -1,0 +1,51 @@
+﻿@model MVCAlumnos.Models.Materia
+
+@{
+    ViewData["Title"] = "Detalles de Materia";
+}
+
+<h1 class="text-white mt-3">Detalles de la Materia</h1>
+<hr class="border-secondary" />
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card bg-dark text-white border-secondary shadow-sm mb-4">
+            <div class="card-header border-secondary" style="background-color: #145c32;">
+                <h4 class="mb-0 fw-bold">Información Académica</h4>
+            </div>
+            <div class="card-body p-4">
+                <dl class="row fs-5 mb-0">
+                    <dt class="col-sm-4 text-secondary">Id de Registro</dt>
+                    <dd class="col-sm-8">#@Model.Id</dd>
+
+                    <dt class="col-sm-4 text-secondary">Nombre de la Clase</dt>
+                    <dd class="col-sm-8 fw-bold text-white">@Model.Nombre</dd>
+
+                    <dt class="col-sm-4 text-secondary">Valor Curricular</dt>
+                    <dd class="col-sm-8"><span class="badge bg-primary fs-6">@Model.Creditos créditos</span></dd>
+
+                    <dt class="col-sm-4 text-secondary">Profesor Titular</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.Profesor != null)
+                        {
+                            <span class="text-warning fw-bold"> @Model.Profesor.Nombre</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted fst-italic">Pendiente de asignar</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-transparent border-secondary p-3">
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-light">Volver a la lista</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning fw-bold px-4">Editar Materia</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

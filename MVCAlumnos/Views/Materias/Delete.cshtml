@@ -1,0 +1,42 @@
+﻿@model MVCAlumnos.Models.Materia
+
+@{
+    ViewData["Title"] = "Eliminar Materia";
+}
+
+<h1 class="text-danger mt-3 fw-bold">⚠ Eliminar Materia</h1>
+
+<div class="alert alert-danger shadow-sm mt-3" role="alert">
+    <h4 class="alert-heading fw-bold">¿Estás completamente seguro?</h4>
+    <p>Estás a punto de eliminar permanentemente la materia de <strong>@Model.Nombre</strong>. Esto desinscribirá automáticamente a todos los alumnos que la estén cursando.</p>
+</div>
+
+<div class="card bg-dark text-white border-danger shadow mb-4">
+    <div class="card-header bg-danger text-white fw-bold">
+        Datos de la Materia
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0 fs-5">
+            <dt class="col-sm-3 text-secondary">Id Sistema</dt>
+            <dd class="col-sm-9">#@Model.Id</dd>
+
+            <dt class="col-sm-3 text-secondary">Nombre de Materia</dt>
+            <dd class="col-sm-9 fw-bold text-info">@Model.Nombre</dd>
+
+            <dt class="col-sm-3 text-secondary">Créditos</dt>
+            <dd class="col-sm-9"><span class="badge bg-primary">@Model.Creditos créditos</span></dd>
+
+            <dt class="col-sm-3 text-secondary">Profesor Titular</dt>
+            <dd class="col-sm-9">
+                @(Model.Profesor != null ? Model.Profesor.Nombre : "Ninguno asignado")
+            </dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-transparent border-danger p-3">
+        <form asp-action="Delete" class="d-flex justify-content-between m-0">
+            <input type="hidden" asp-for="Id" />
+            <a asp-action="Index" class="btn btn-outline-light">Cancelar y volver</a>
+            <button type="submit" class="btn btn-danger fw-bold px-4">Sí, Eliminar Permanentemente</button>
+        </form>
+    </div>
+</div>

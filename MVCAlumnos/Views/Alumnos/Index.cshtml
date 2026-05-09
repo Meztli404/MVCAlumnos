@@ -1,0 +1,86 @@
+﻿@model IEnumerable<MVCAlumnos.Models.Alumnos>
+
+@{
+    ViewData["Title"] = "Estudiantes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="text-white">Lista de Estudiantes</h1>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary fw-bold">➕ Nuevo Alumno</a>
+    }
+</div>
+
+<!-- PANEL DE BÚSQUEDA (DARK MODE) -->
+<div class="card bg-dark border-secondary shadow-sm mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label text-light fw-bold">Buscar por Nombre</label>
+                <input type="text" name="searchNombre" value="@ViewData["CurrentSearchNombre"]" class="form-control bg-dark text-white border-secondary" placeholder="Ej. Juan Pérez..." />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-light fw-bold">Buscar por Carrera</label>
+                <input type="text" name="searchCarrera" value="@ViewData["CurrentSearchCarrera"]" class="form-control bg-dark text-white border-secondary" placeholder="Ej. Sistemas..." />
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-info text-dark fw-bold w-100 mb-1">🔍 Buscar</button>
+                <a asp-action="Index" class="btn btn-outline-light w-100">Limpiar Filtros</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-dark table-striped table-hover align-middle shadow-sm border-secondary">
+        <thead>
+            <tr>
+                <th>Foto</th>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Carrera</th>
+                <th>Semestre</th>
+                <th>Correo</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var alumno in Model)
+            {
+                <tr>
+                    <td>
+                        <!--
+                            Mejora: Usamos Url.Content() que resuelve correctamente rutas como "~/images/..."
+                            y mantenemos el fallback a una imagen genérica por si algo falla.
+                        -->
+                        <img src="@(string.IsNullOrEmpty(alumno.FotoUrl) ? "https://cdn-icons-png.flaticon.com/512/149/149071.png" : Url.Content("~" + alumno.FotoUrl))"
+                             alt="Foto de @alumno.Nombre"
+                             class="rounded-circle border border-secondary"
+                             style="width: 45px; height: 45px; object-fit: cover;"
+                             onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png';" />
+                    </td>
+                    <td>@alumno.Id</td>
+                    <td class="fw-bold">@alumno.Nombre</td>
+                    <td>@alumno.Carrera</td>
+                    <td><span class="badge bg-secondary">Sem @alumno.Semestre</span></td>
+                    <td><a href="mailto:@alumno.Correo" class="text-info text-decoration-none">@alumno.Correo</a></td>
+                    <td class="text-center">
+                        <a asp-action="Details" asp-route-id="@alumno.Id" class="btn btn-info btn-sm text-dark fw-bold">Detalles</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@alumno.Id" class="btn btn-warning btn-sm fw-bold">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@alumno.Id" class="btn btn-danger btn-sm fw-bold">Eliminar</a>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">No se encontraron estudiantes con esos filtros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

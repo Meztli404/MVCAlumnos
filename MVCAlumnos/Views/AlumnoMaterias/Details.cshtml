@@ -1,0 +1,56 @@
+﻿@model MVCAlumnos.Models.AlumnoMateria
+
+@{
+    ViewData["Title"] = "Detalles de Inscripción";
+}
+
+<h1 class="text-white mt-3">Detalles de Inscripción</h1>
+<hr class="border-secondary" />
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card bg-dark text-white border-secondary shadow-sm mb-4">
+            <!-- Usamos el color Azul Cian del Dashboard para identificar Inscripciones -->
+            <div class="card-header border-secondary text-white fw-bold" style="background-color: #0b6b7a;">
+                <h4 class="mb-0 fw-bold">Registro de Asignación</h4>
+            </div>
+
+            <div class="card-body p-4">
+                <!-- SECCIÓN DEL ESTUDIANTE (Con su foto) -->
+                <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-secondary">
+                    <img src="@(string.IsNullOrEmpty(Model.Alumno.FotoUrl) ? "https://cdn-icons-png.flaticon.com/512/149/149071.png" : Model.Alumno.FotoUrl)"
+                         alt="Foto de @Model.Alumno.Nombre"
+                         class="rounded-circle border border-secondary shadow-sm me-4"
+                         style="width: 80px; height: 80px; object-fit: cover;"
+                         onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png';" />
+                    <div>
+                        <h3 class="text-info fw-bold mb-1">@Model.Alumno.Nombre</h3>
+                        <span class="badge bg-secondary">Estudiante de @Model.Alumno.Carrera</span>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN DE LA MATERIA -->
+                <dl class="row fs-5 mb-0">
+                    <dt class="col-sm-4 text-secondary">Materia Inscrita</dt>
+                    <dd class="col-sm-8 fw-bold text-white">📘 @Model.Materia.Nombre</dd>
+
+                    <dt class="col-sm-4 text-secondary">Créditos de Materia</dt>
+                    <dd class="col-sm-8"><span class="badge bg-primary">@Model.Materia.Creditos créditos</span></dd>
+                </dl>
+            </div>
+
+            <div class="card-footer bg-transparent border-secondary p-3">
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-light">Volver a la lista</a>
+
+                    <!-- PROTECCIÓN: Solo Admins pueden editar -->
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <!-- Mantiene las llaves compuestas necesarias -->
+                        <a asp-action="Edit" asp-route-alumnoId="@Model.AlumnoId" asp-route-materiaId="@Model.MateriaId" class="btn btn-warning fw-bold px-4">Editar Relación</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

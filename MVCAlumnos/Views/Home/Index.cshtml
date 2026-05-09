@@ -1,0 +1,196 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+@{
+    ViewData["Title"] = "Inicio";
+    var alumnos = ViewBag.Alumnos as List<MVCAlumnos.Models.Alumnos>;
+    var materias = ViewBag.Materias as List<MVCAlumnos.Models.Materia>;
+    var profesores = ViewBag.Profesores as List<MVCAlumnos.Models.Profesor>;
+}
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-white">Panel de Control</h1>
+        <p class="text-secondary">Bienvenido al resumen general del Sistema Escolar, <span class="text-info">@User.Identity?.Name</span></p>
+    </div>
+
+    <!-- SECCIÓN 1: BOTONES GRANDES (MÉTRICAS) -->
+    <div class="row mb-5 text-center">
+        <div class="col-md-3 mb-3">
+            <a asp-controller="Alumnos" asp-action="Index" class="text-decoration-none">
+                <!-- Usamos el nuevo bg-dark-blue -->
+                <div class="card bg-dark-blue text-white shadow h-100 py-3 rounded-4 custom-hover border-0">
+                    <div class="card-body">
+                        <h1 class="display-5 fw-bold">@ViewBag.TotalAlumnos</h1>
+                        <h5 class="card-title">Estudiantes</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a asp-controller="Materias" asp-action="Index" class="text-decoration-none">
+                <!-- Un verde esmeralda oscuro para que combine con el tema -->
+                <div class="card text-white shadow h-100 py-3 rounded-4 custom-hover border-0" style="background-color: #145c32;">
+                    <div class="card-body">
+                        <h1 class="display-5 fw-bold">@ViewBag.TotalMaterias</h1>
+                        <h5 class="card-title">Materias</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a asp-controller="Profesor" asp-action="Index" class="text-decoration-none">
+                <!-- Naranja quemado/dorado en lugar de amarillo brillante -->
+                <div class="card text-white shadow h-100 py-3 rounded-4 custom-hover border-0" style="background-color: #b07d00;">
+                    <div class="card-body">
+                        <h1 class="display-5 fw-bold">@ViewBag.TotalProfesores</h1>
+                        <h5 class="card-title">Profesores</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a asp-controller="AlumnoMaterias" asp-action="Index" class="text-decoration-none">
+                <!-- Azul cian oscuro -->
+                <div class="card text-white shadow h-100 py-3 rounded-4 custom-hover border-0" style="background-color: #0b6b7a;">
+                    <div class="card-body">
+                        <h1 class="display-5 fw-bold">@ViewBag.TotalInscripciones</h1>
+                        <h5 class="card-title">Inscripciones</h5>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 2: LISTAS CON SCROLL -->
+    <div class="row">
+        <!-- Lista de Estudiantes -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0" style="background-color: #1e1e1e;">
+                <div class="card-header bg-dark-blue text-white fw-bold border-bottom border-dark">
+                    Últimos Estudiantes
+                </div>
+                <div class="card-body p-0" style="max-height: 350px; overflow-y: auto;">
+                    <ul class="list-group list-group-flush">
+                        @if (alumnos != null && alumnos.Any())
+                        {
+                            foreach (var alumno in alumnos)
+                            {
+                                <li class="list-group-item bg-transparent text-light border-dark d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fw-bold d-block">@alumno.Nombre</span>
+                                        <small class="text-secondary">@alumno.Carrera</small>
+                                    </div>
+                                    <span class="badge" style="background-color: #333;">Sem @alumno.Semestre</span>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="list-group-item bg-transparent text-secondary border-dark">No hay estudiantes.</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de Materias -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0" style="background-color: #1e1e1e;">
+                <div class="card-header text-white fw-bold border-bottom border-dark" style="background-color: #145c32;">
+                    Materias Activas
+                </div>
+                <div class="card-body p-0" style="max-height: 350px; overflow-y: auto;">
+                    <ul class="list-group list-group-flush">
+                        @if (materias != null && materias.Any())
+                        {
+                            foreach (var materia in materias)
+                            {
+                                <li class="list-group-item bg-transparent text-light border-dark">
+                                    <span class="fw-bold d-block">@materia.Nombre</span>
+                                    <small class="text-secondary">
+                                        Prof: @(materia.Profesor != null ? materia.Profesor.Nombre : "Sin asignar")
+                                    </small>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="list-group-item bg-transparent text-secondary border-dark">No hay materias.</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de Profesores -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0" style="background-color: #1e1e1e;">
+                <div class="card-header text-white fw-bold border-bottom border-dark" style="background-color: #b07d00;">
+                    Directorio de Profesores
+                </div>
+                <div class="card-body p-0" style="max-height: 350px; overflow-y: auto;">
+                    <ul class="list-group list-group-flush">
+                        @if (profesores != null && profesores.Any())
+                        {
+                            foreach (var profe in profesores)
+                            {
+                                <li class="list-group-item bg-transparent text-light border-dark d-flex align-items-center">
+                                    <div class="me-3 fs-3">👨‍🏫</div>
+                                    <div>
+                                        <span class="fw-bold d-block">@profe.Nombre</span>
+                                        <small class="text-secondary">@profe.Licenciatura</small>
+                                    </div>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="list-group-item bg-transparent text-secondary border-dark">No hay profesores.</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Sombra y elevación para los botones grandes en fondo oscuro */
+        .custom-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .custom-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.8) !important;
+            }
+
+        /* Modificamos el scrollbar para que se vea oscuro y moderno en Chrome/Edge */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #555;
+            }
+    </style>
+}
+else
+{
+    <div class="text-center py-5 mt-5">
+        <h1 class="display-3 fw-bold text-white mb-3">🎓 Sistema Escolar</h1>
+        <p class="lead text-secondary mb-5">Por favor, inicia sesión para acceder al panel de administración seguro.</p>
+
+        <a class="btn btn-primary btn-lg px-5 py-3 shadow fs-5 fw-bold rounded-pill" asp-area="Identity" asp-page="/Account/Login">Iniciar Sesión</a>
+    </div>
+}

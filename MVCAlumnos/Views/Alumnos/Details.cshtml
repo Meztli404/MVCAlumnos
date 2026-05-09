@@ -1,0 +1,58 @@
+﻿@model MVCAlumnos.Models.Alumnos
+
+@{
+    ViewData["Title"] = "Detalles del Estudiante";
+}
+
+<h1 class="text-white mt-3">Perfil del Estudiante</h1>
+<hr class="border-secondary" />
+
+<div class="card bg-dark text-white border-secondary shadow-sm mb-4">
+    <div class="row g-0">
+        <!-- Columna de la Foto -->
+        <div class="col-md-4 d-flex align-items-center justify-content-center p-4 bg-black rounded-start">
+            <!-- Misma lógica de renderizado que en el Index -->
+            <img src="@(string.IsNullOrEmpty(Model.FotoUrl) ? "https://cdn-icons-png.flaticon.com/512/149/149071.png" : Url.Content("~" + Model.FotoUrl))"
+                 alt="Foto de @Model.Nombre"
+                 class="img-fluid rounded-circle shadow border border-secondary"
+                 style="max-width: 250px; height: 250px; object-fit: cover;"
+                 onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png';" />
+        </div>
+
+        <!-- Columna de los Datos -->
+        <div class="col-md-8">
+            <div class="card-body p-4">
+                <h2 class="card-title text-info fw-bold mb-4">@Model.Nombre</h2>
+
+                <dl class="row fs-5">
+                    <dt class="col-sm-4 text-secondary">Id Sistema</dt>
+                    <dd class="col-sm-8">#@Model.Id</dd>
+
+                    <dt class="col-sm-4 text-secondary">Carrera</dt>
+                    <dd class="col-sm-8">@Model.Carrera</dd>
+
+                    <dt class="col-sm-4 text-secondary">Semestre</dt>
+                    <dd class="col-sm-8"><span class="badge bg-primary fs-6">@Model.Semestre</span></dd>
+
+                    <dt class="col-sm-4 text-secondary">Correo</dt>
+                    <dd class="col-sm-8"><a href="mailto:@Model.Correo" class="text-info text-decoration-none">@Model.Correo</a></dd>
+
+                    <dt class="col-sm-4 text-secondary">Teléfono</dt>
+                    <dd class="col-sm-8">@Model.Telefono</dd>
+
+                    <dt class="col-sm-4 text-secondary">Nacimiento</dt>
+                    <dd class="col-sm-8">@Model.FechaNacimiento.ToString("dd/MMM/yyyy")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer bg-transparent border-secondary p-3">
+        <div class="d-flex justify-content-between">
+            <a asp-action="Index" class="btn btn-outline-light">Volver a la lista</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning fw-bold px-4">Editar Perfil</a>
+            }
+        </div>
+    </div>
+</div>

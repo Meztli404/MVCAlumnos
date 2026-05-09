@@ -1,0 +1,116 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<!DOCTYPE html>
+<!-- MAGIA AQUÍ: data-bs-theme="dark" activa el modo oscuro nativo en todos los controles -->
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sistema Escolar</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MVCAlumnos.styles.css" asp-append-version="true" />
+
+    <!-- NUESTROS ESTILOS PERSONALIZADOS PARA EL FONDO NEGRO Y AZUL OSCURO -->
+    <style>
+        /* Fondo completamente negro */
+        body {
+            background-color: #000000 !important;
+            color: #e0e0e0;
+        }
+
+        /* El nuevo color Azul Oscuro elegante y legible */
+        .bg-dark-blue {
+            background-color: #0d253f !important; /* Azul marino profundo */
+            color: #ffffff !important;
+        }
+
+        /* Fondo para el contenedor principal para que resalte un poco del negro absoluto */
+        .panel-container {
+            background-color: #121212 !important;
+            border: 1px solid #2a2a2a;
+        }
+
+        /* Reemplazamos los botones primarios con nuestro azul oscuro */
+        .btn-primary {
+            background-color: #153c66 !important;
+            border-color: #153c66 !important;
+            color: white !important;
+        }
+
+            .btn-primary:hover {
+                background-color: #1c5088 !important;
+            }
+
+        /* Enlaces para que sean legibles en el fondo oscuro */
+        a.text-primary {
+            color: #5da9ff !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <!-- Navbar con el nuevo azul oscuro -->
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark-blue border-bottom border-dark box-shadow mb-4">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold text-white" asp-area="" asp-controller="Home" asp-action="Index">🏫 Mi Escuela</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Index">Inicio</a>
+                        </li>
+
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link fw-semibold text-light" asp-area="" asp-controller="Alumnos" asp-action="Index">Estudiantes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link fw-semibold text-light" asp-area="" asp-controller="Materias" asp-action="Index">Materias</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link fw-semibold text-light" asp-area="" asp-controller="AlumnoMaterias" asp-action="Index">Inscripciones</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link fw-semibold text-light" asp-area="" asp-controller="Profesors" asp-action="Index"> Profesores</a>
+                            </li>
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link fw-bold text-danger" asp-area="" asp-controller="Usuarios" asp-action="Index"> Usuarios</a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contenedor principal con el fondo gris ultra-oscuro -->
+    <div class="container panel-container p-4 rounded-4 shadow-lg">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top border-dark footer text-secondary mt-4">
+        <div class="container py-3 text-center">
+            &copy; 2026 - MVCAlumnos
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

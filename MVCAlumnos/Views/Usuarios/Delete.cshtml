@@ -1,0 +1,36 @@
+﻿@model MVCAlumnos.Models.ViewModels.UsuarioConRolViewModel
+
+@{
+    ViewData["Title"] = "Eliminar Usuario";
+}
+
+<h1 class="text-danger mt-3 fw-bold">⚠ Eliminar Cuenta</h1>
+
+<div class="alert alert-danger shadow-sm mt-3" role="alert">
+    <h4 class="alert-heading fw-bold">¡Cuidado!</h4>
+    <p>Estás a punto de eliminar el acceso al sistema para el usuario <strong>@Model.Email</strong>. Esta acción no se puede deshacer.</p>
+</div>
+
+<div class="card bg-dark text-white border-danger shadow mb-4">
+    <div class="card-header bg-danger text-white fw-bold">
+        Datos de la Cuenta a Eliminar
+    </div>
+    <div class="card-body p-4">
+        <dl class="row mb-0 fs-5">
+            <dt class="col-sm-4 text-secondary">Correo Electrónico</dt>
+            <dd class="col-sm-8 fw-bold">@Model.Email</dd>
+
+            <dt class="col-sm-4 text-secondary">Rol Actual</dt>
+            <dd class="col-sm-8">
+                <span class="badge bg-secondary fs-6">@Model.Rol</span>
+            </dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-transparent border-danger p-3">
+        <form asp-action="Delete" class="d-flex justify-content-between m-0">
+            <input type="hidden" asp-for="Id" />
+            <a asp-action="Index" class="btn btn-outline-light">Cancelar y volver</a>
+            <button type="submit" class="btn btn-danger fw-bold px-4">Sí, Eliminar Acceso</button>
+        </form>
+    </div>
+</div>

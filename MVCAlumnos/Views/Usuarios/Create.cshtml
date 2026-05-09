@@ -1,0 +1,52 @@
+﻿@model MVCAlumnos.Models.ViewModels.RegistroUsuarioViewModel
+
+@{
+    ViewData["Title"] = "Crear Usuario";
+}
+
+<h1 class="text-white mt-3">Crear Nuevo Usuario</h1>
+<hr class="border-secondary" />
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card bg-dark border-danger shadow mb-4">
+            <div class="card-header bg-danger text-white fw-bold">
+                Datos de la nueva cuenta
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="All" class="text-danger fw-bold mb-3"></div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Email" class="control-label text-light fw-bold"></label>
+                        <input asp-for="Email" class="form-control bg-dark text-white border-secondary" placeholder="usuario@escuela.com" />
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Password" class="control-label text-light fw-bold">Contraseña</label>
+                        <input asp-for="Password" class="form-control bg-dark text-white border-secondary" type="password" />
+                        <small class="text-muted">Mínimo 6 caracteres: 1 mayúscula, 1 número y 1 carácter especial.</small>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="Rol" class="control-label text-light fw-bold">Seleccionar Rol</label>
+                        <select asp-for="Rol" class="form-select bg-dark text-white border-secondary" asp-items="ViewBag.Roles">
+                            <option value="">-- Seleccione un Rol --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-outline-light">Cancelar</a>
+                        <input type="submit" value="Crear Usuario" class="btn btn-danger fw-bold px-4" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

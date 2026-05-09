@@ -1,0 +1,51 @@
+﻿@model MVCAlumnos.Models.ViewModels.EditarUsuarioViewModel
+
+@{
+    ViewData["Title"] = "Editar Usuario";
+}
+
+<h1 class="text-white mt-3">Editar Usuario</h1>
+<hr class="border-secondary" />
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card bg-dark border-warning shadow mb-4">
+            <div class="card-header bg-warning text-dark fw-bold">
+                Modificar accesos de la cuenta
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger fw-bold mb-3"></div>
+
+                    <!-- ID oculto importante para Identity -->
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Email" class="control-label text-light fw-bold">Correo Electrónico</label>
+                        <input asp-for="Email" class="form-control bg-dark text-white border-secondary" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="Rol" class="control-label text-light fw-bold">Rol Asignado</label>
+                        <select asp-for="Rol" class="form-select bg-dark text-white border-secondary" asp-items="ViewBag.Roles">
+                            <option value="">-- Seleccione un Rol --</option>
+                        </select>
+                        <span asp-validation-for="Rol" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-outline-light">Cancelar</a>
+                        <input type="submit" value="Guardar Cambios" class="btn btn-warning fw-bold px-4" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

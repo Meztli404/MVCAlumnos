@@ -1,0 +1,47 @@
+﻿@model MVCAlumnos.Models.Profesor
+
+@{
+    ViewData["Title"] = "Perfil del Profesor";
+}
+
+<h1 class="text-white mt-3">Perfil del Docente</h1>
+<hr class="border-secondary" />
+
+<div class="card bg-dark text-white border-secondary shadow-sm mb-4">
+    <div class="row g-0">
+        <div class="col-md-4 d-flex align-items-center justify-content-center p-4 rounded-start" style="background-color: #1a1a1a;">
+            <img src="@(string.IsNullOrEmpty(Model.FotoUrl) ? "https://cdn-icons-png.flaticon.com/512/2783/2783331.png" : (Model.FotoUrl.StartsWith("http") ? Model.FotoUrl : Url.Content("~" + Model.FotoUrl)))"
+                 alt="Foto de @Model.Nombre"
+                 class="img-fluid rounded shadow-lg border border-secondary"
+                 style="max-width: 280px; height: 280px; object-fit: cover;"
+                 onerror="this.src='https://cdn-icons-png.flaticon.com/512/2783/2783331.png';" />
+        </div>
+
+        <div class="col-md-8">
+            <div class="card-body p-4">
+                <h2 class="card-title text-warning fw-bold mb-1">@Model.Nombre</h2>
+                <h5 class="text-secondary mb-4">@Model.Licenciatura</h5>
+
+                <dl class="row fs-5 mt-4">
+                    <dt class="col-sm-3 text-secondary">Id Sistema</dt>
+                    <dd class="col-sm-9">#@Model.Id</dd>
+
+                    <dt class="col-sm-3 text-secondary">Correo</dt>
+                    <dd class="col-sm-9"><a href="mailto:@Model.Correo" class="text-info text-decoration-none">@Model.Correo</a></dd>
+
+                    <dt class="col-sm-3 text-secondary">Teléfono</dt>
+                    <dd class="col-sm-9">@Model.Telefono</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer bg-transparent border-secondary p-3">
+        <div class="d-flex justify-content-between">
+            <a asp-action="Index" class="btn btn-outline-light">Volver al Directorio</a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning fw-bold px-4">Editar Perfil</a>
+            }
+        </div>
+    </div>
+</div>

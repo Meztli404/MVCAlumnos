@@ -1,0 +1,50 @@
+﻿@model IEnumerable<MVCAlumnos.Models.ViewModels.UsuarioConRolViewModel>
+
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <h1 class="text-white">⚙️ Gestión de Usuarios y Roles</h1>
+    <a asp-action="Create" class="btn btn-danger fw-bold shadow-sm">➕ Crear Nuevo Usuario</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-dark table-striped table-hover align-middle shadow-sm border-secondary">
+        <thead>
+            <tr>
+                <th>Correo Electrónico</th>
+                <th>Rol Asignado</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-bold fs-5">@item.Email</td>
+                    <td>
+                        @if (item.Rol == "Admin")
+                        {
+                            <span class="badge bg-danger fs-6">🛡️ @item.Rol</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-info text-dark fs-6">👤 @item.Rol</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        <!-- Botones de Acción -->
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm fw-bold">Editar</a>
+
+                        <!-- Evitamos que el Admin se borre a sí mismo por error (opcional pero buena práctica) -->
+                        @if (User.Identity.Name != item.Email)
+                        {
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm fw-bold">Eliminar</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

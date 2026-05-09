@@ -1,0 +1,105 @@
+﻿@model MVCAlumnos.Helpers.PaginatedList<MVCAlumnos.Models.Materia>
+
+@{
+    ViewData["Title"] = "Materias";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="text-white">Lista de Materias</h1>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary fw-bold">➕ Nueva Materia</a>
+    }
+</div>
+
+<!-- BARRA DE BÚSQUEDA (DARK MODE) -->
+<div class="card bg-dark border-secondary shadow-sm mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <div class="col-md-8">
+                <label class="form-label text-light fw-bold">Buscar por Nombre de Materia</label>
+                <div class="input-group">
+                    <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control bg-dark text-white border-secondary" placeholder="Ej. Matemáticas Avanzadas..." />
+                </div>
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-info text-dark fw-bold w-50">🔍 Buscar</button>
+                <a asp-action="Index" class="btn btn-outline-light w-50">Limpiar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-dark table-striped table-hover align-middle shadow-sm border-secondary">
+        <thead>
+            <tr>
+                <th>Nombre de Materia</th>
+                <th>Créditos</th>
+                <th>Profesor Titular</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-bold text-white">@item.Nombre</td>
+                    <td><span class="badge bg-primary">@item.Creditos</span></td>
+                    <td>
+                        @if (item.Profesor != null)
+                        {
+                            <span class="badge bg-warning text-dark">👨‍🏫 @item.Profesor.Nombre</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted fst-italic">Sin asignar</span>
+                        }
+                    </td>
+                    <td class="text-center">
+                        <!-- NUEVO BOTÓN DE DETALLES (Visible para todos los logueados) -->
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm text-dark fw-bold">Detalles</a>
+
+                        <!-- BOTONES DE EDICIÓN (Solo para Admins) -->
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm fw-bold">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm fw-bold">Eliminar</a>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-4">No se encontraron materias con esos filtros.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- BOTONES DE PAGINACIÓN (DARK MODE) -->
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+<div class="d-flex justify-content-between mt-3 text-light align-items-center">
+    <div>
+        Página <span class="fw-bold text-info">@Model.PageIndex</span> de <span class="fw-bold text-info">@Model.TotalPages</span>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Index"
+           asp-route-pageNumber="@(Model.PageIndex - 1)"
+           asp-route-searchString="@ViewData["CurrentFilter"]"
+           class="btn btn-outline-light @prevDisabled">
+            Anterior
+        </a>
+        <a asp-action="Index"
+           asp-route-pageNumber="@(Model.PageIndex + 1)"
+           asp-route-searchString="@ViewData["CurrentFilter"]"
+           class="btn btn-outline-light @nextDisabled">
+            Siguiente
+        </a>
+    </div>
+</div>
