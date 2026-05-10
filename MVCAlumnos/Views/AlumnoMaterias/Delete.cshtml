@@ -1,34 +1,48 @@
-﻿@model MVCAlumnos.Models.AlumnoMateria
+@model MVCAlumnos.Models.AlumnoMateria
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Eliminar Inscripción";
 }
 
-<h1>Delete</h1>
+<h1 class="text-danger mt-3 fw-bold">⚠ Cancelar Inscripción</h1>
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>AlumnoMateria</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Alumno)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Alumno.Id)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Materia)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Materia.Id)
-        </dd>
-    </dl>
-    
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="AlumnoId" />
-        <input type="hidden" asp-for="MateriaId" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+<div class="alert alert-danger shadow-sm mt-3" role="alert">
+    <h4 class="alert-heading fw-bold">¿Estás completamente seguro?</h4>
+    <p>Estás a punto de dar de baja al estudiante <strong>@Model.Alumno.Nombre</strong> de la materia <strong>@Model.Materia.Nombre</strong>. Esta acción eliminará su registro de la clase, pero no borrará al alumno ni a la materia del sistema.</p>
+</div>
+
+<div class="card bg-dark text-white border-danger shadow mb-4">
+    <div class="card-header bg-danger text-white fw-bold">
+        Datos de la Inscripción a Cancelar
+    </div>
+    <div class="card-body p-4">
+        <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-secondary">
+            <img src="@(string.IsNullOrEmpty(Model.Alumno.FotoUrl) ? "https://cdn-icons-png.flaticon.com/512/149/149071.png" : (Model.Alumno.FotoUrl.StartsWith("http") ? Model.Alumno.FotoUrl : Url.Content("~" + Model.Alumno.FotoUrl)))" 
+                 alt="Foto de @Model.Alumno.Nombre" 
+                 class="rounded-circle border border-secondary shadow-sm me-4" 
+                 style="width: 80px; height: 80px; object-fit: cover;" 
+                 onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png';" />
+            <div>
+                <h3 class="text-warning fw-bold mb-1">@Model.Alumno.Nombre</h3>
+                <span class="badge bg-secondary">Estudiante de @Model.Alumno.Carrera</span>
+            </div>
+        </div>
+
+        <dl class="row fs-5 mb-0">
+            <dt class="col-sm-4 text-secondary">Materia Inscrita</dt>
+            <dd class="col-sm-8 fw-bold text-white">📘 @Model.Materia.Nombre</dd>
+
+            <dt class="col-sm-4 text-secondary">Créditos</dt>
+            <dd class="col-sm-8"><span class="badge bg-primary">@Model.Materia.Creditos créditos</span></dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-transparent border-danger p-3">
+        <form asp-action="Delete" class="d-flex justify-content-between m-0">
+            <input type="hidden" asp-for="AlumnoId" />
+            <input type="hidden" asp-for="MateriaId" />
+            
+            <a asp-action="Index" class="btn btn-outline-light">Cancelar y volver</a>
+            <button type="submit" class="btn btn-danger fw-bold px-4">Sí, Cancelar Inscripción</button>
+        </form>
+    </div>
 </div>
